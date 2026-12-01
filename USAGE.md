@@ -1,34 +1,44 @@
-# 사용 설명서
+# Usage guide
 
-Windows on ARM64(Snapdragon PC, Apple Silicon Mac의 Parallels/VMware VM 등)에서
-ST-LINK를 인식시키는 절차다.
+**English** | [한국어](USAGE.ko.md)
 
-## 1. 준비
+How to get an ST-LINK recognized on Windows on ARM64 (Snapdragon PCs, Parallels or
+VMware VMs on Apple Silicon Macs, and so on).
+
+## 1. Prerequisites
 
 - Windows 11 ARM64
-- 관리자 권한
-- ST-LINK 프로브 또는 ST-LINK가 내장된 NUCLEO/DISCOVERY 보드
+- Administrator rights
+- An ST-LINK probe, or a NUCLEO/DISCOVERY board with ST-LINK on board
 
-이 저장소를 내려받아 아무 폴더에나 푼다. 예: `C:\stlink-windows-arm64`
+Get [the repository](https://github.com/hulryung/stlink-windows-arm64) into any folder,
+for example `C:\stlink-windows-arm64`:
 
-가상 머신이라면 ST-LINK를 Windows 쪽에 연결한다.
-Parallels에서는 메뉴 **Devices > USB & Bluetooth**에서 장치를 선택한다.
+```powershell
+git clone https://github.com/hulryung/stlink-windows-arm64.git C:\stlink-windows-arm64
+```
 
-이 시점에 장치 관리자를 열면 디버그 인터페이스가 "Other devices" 아래에 경고 표시로 보인다.
+Or download the [ZIP](https://github.com/hulryung/stlink-windows-arm64/archive/refs/heads/main.zip)
+and extract it.
 
-<img src="docs/images/01-device-manager-before.png" width="480" alt="바인딩 전 장치 관리자">
+In a virtual machine, attach the ST-LINK to Windows. In Parallels, pick the device under
+**Devices > USB & Bluetooth**.
 
+At this point Device Manager shows the debug interface under "Other devices" with a
+warning icon.
 
-## 2. 바인딩
+<img src="docs/images/01-device-manager-before.png" width="480" alt="Device Manager before binding">
 
-**시작 > "PowerShell" 검색 > 관리자 권한으로 실행** 후:
+## 2. Bind
+
+Open **Start > search "PowerShell" > Run as administrator**, then:
 
 ```powershell
 cd C:\stlink-windows-arm64
 powershell -ExecutionPolicy Bypass -File .\Bind-StLink.ps1
 ```
 
-정상 출력:
+Expected output:
 
 ```text
 BOUND    debug  USB\VID_0483&PID_3752&MI_00\7&266D54E&0&0000
@@ -36,27 +46,26 @@ BOUND    debug  USB\VID_0483&PID_3752&MI_00\7&266D54E&0&0000
 1 bound, 0 already correct, 0 failed.
 ```
 
-| 출력 | 의미 |
+| Output | Meaning |
 |---|---|
-| `BOUND` | 이번 실행에서 WinUSB에 연결하고 GUID를 등록했다 |
-| `OK` | 이미 올바르게 되어 있어 건드리지 않았다 |
-| `FAILED` | 실패. 뒤에 Windows 오류 메시지가 붙는다 |
-| `No ST-LINK ... is connected.` | Windows가 ST-LINK를 보지 못한다. 케이블과 VM의 USB 연결을 확인한다 |
+| `BOUND` | This run bound the interface to WinUSB and registered the GUID |
+| `OK` | Already correct, nothing was changed |
+| `FAILED` | It failed. The Windows error message follows |
+| `No ST-LINK ... is connected.` | Windows does not see an ST-LINK. Check the cable and the VM's USB connection |
 
-여러 번 실행해도 안전하다.
+Running it more than once is safe.
 
-실행 후 장치 관리자에서는 같은 장치가 "Universal Serial Bus devices" 아래로 옮겨 간다.
+Afterwards the same device appears under "Universal Serial Bus devices" in Device Manager.
 
-<img src="docs/images/03-device-manager-after.png" width="480" alt="바인딩 후 장치 관리자">
+<img src="docs/images/03-device-manager-after.png" width="480" alt="Device Manager after binding">
 
-
-## 3. 확인
+## 3. Verify
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Verify.ps1
 ```
 
-정상 출력의 마지막 부분:
+The last part of a good result:
 
 ```text
 ST-Link Debug
@@ -70,77 +79,84 @@ ST-Link Debug
 PASS: 1 interface(s) ready.
 ```
 
-2번과 3번을 이어서 실행한 실제 화면:
+Steps 2 and 3 run one after the other:
 
-![Bind-StLink.ps1과 Verify.ps1 실행 결과](docs/images/02-bind-and-verify.png)
+![Output of Bind-StLink.ps1 and Verify.ps1](docs/images/02-bind-and-verify.png)
 
+The `Probe` line is the answer the script got when it asked the probe for its version
+over WinUSB. If it is there, USB communication from Windows to the probe works. If
+another program such as STM32CubeProgrammer has the probe open you get `no answer`
+instead, which is normal.
 
-`Probe` 줄은 스크립트가 WinUSB로 프로브에 버전을 물어 받은 답이다. 이 줄이 나오면
-Windows에서 프로브까지 USB 통신이 된다는 뜻이다. STM32CubeProgrammer 등 다른 프로그램이
-프로브를 열고 있으면 `no answer`가 나오는데, 이 경우는 정상이다.
+## 4. Connect from STM32CubeProgrammer
 
-## 4. STM32CubeProgrammer에서 접속
+Open STM32CubeProgrammer. The probe shows up in the Serial number field of
+**ST-LINK configuration** on the right. Press **Connect** and the target information and
+flash contents appear.
 
-STM32CubeProgrammer를 열면 오른쪽 **ST-LINK configuration**의 Serial number에 프로브가
-나타난다. **Connect**를 누르면 타깃 정보가 채워지고 플래시 내용이 표시된다.
+![STM32CubeProgrammer connected](docs/images/04-cubeprogrammer-connected.png)
 
-![STM32CubeProgrammer 접속 화면](docs/images/04-cubeprogrammer-connected.png)
+- If Serial number is empty, press the refresh button next to it.
+- `Error: Unable to get core ID` means the probe is fine but SWD communication with the
+  target MCU is not. Check the target's power and the SWDIO/SWCLK/GND wiring.
 
-- Serial number가 비어 있으면 옆의 새로 고침 버튼을 누른다.
-- `Error: Unable to get core ID`는 프로브는 정상인데 타깃 MCU와 SWD 통신이 안 된다는
-  뜻이다. 타깃 보드의 전원과 SWDIO/SWCLK/GND 배선을 확인한다.
+## 5. Auto-bind new probes (optional)
 
-## 5. 새 프로브 자동 바인딩 (선택)
-
-바인딩은 프로브마다(시리얼 번호 기준) 저장된다. 한 번 바인딩한 프로브는 다시 꽂아도
-유지되지만, 처음 꽂는 프로브는 2번을 다시 해야 한다. 이를 자동으로 하려면:
+The binding is stored per probe, by serial number. A probe you have bound once stays
+bound when you replug it, but a probe that has never been connected needs step 2 again.
+To automate that:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Register-AutoBind.ps1
 ```
 
-- 스크립트가 `C:\Program Files\stlink-arm64-bind`에 복사된다.
-- 예약 작업 **ST-LINK ARM64 auto-bind**가 등록된다. Windows가 새 장치를 구성할 때마다
-  SYSTEM 권한으로 `Bind-StLink.ps1`을 실행한다. ST-LINK가 아니면 아무 일도 하지 않고 끝난다.
-- 마지막 실행 결과는 `C:\Program Files\stlink-arm64-bind\last-run.log`에 남는다.
+- The scripts are copied to `C:\Program Files\stlink-arm64-bind`.
+- A scheduled task named **ST-LINK ARM64 auto-bind** is registered. It runs
+  `Bind-StLink.ps1` as SYSTEM each time Windows configures a new device, and exits
+  without doing anything when the device is not an ST-LINK.
+- The output of the last run is kept in `C:\Program Files\stlink-arm64-bind\last-run.log`.
 
-새 프로브를 꽂으면 2~3초 뒤에 바인딩된다.
+A new probe is bound two to three seconds after you plug it in.
 
-## 6. 되돌리기
+## 6. Undo
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Register-AutoBind.ps1 -Remove
 powershell -ExecutionPolicy Bypass -File .\Unbind-StLink.ps1
 ```
 
-첫 줄은 예약 작업과 복사된 스크립트를 지운다. 둘째 줄은 연결된 ST-LINK의 장치 노드를
-지워 드라이버가 없는 원래 상태로 돌린다. 자동 바인딩 작업이 등록된 상태에서 둘째 줄만
-실행하면 바로 다시 바인딩된다.
+The first line removes the scheduled task and the copied scripts. The second removes the
+device node of each connected ST-LINK, which returns it to the original driverless state.
+If you run only the second line while the auto-bind task is registered, the probe is
+bound again right away.
 
-이 스크립트들은 그 밖에 시스템에 남기는 것이 없다. 인증서나 드라이버 패키지를 설치하지
-않는다.
+The scripts leave nothing else on the system. They install no certificate and no driver
+package.
 
-## 7. 문제 해결
+## 7. Troubleshooting
 
 **`Run this script from an elevated (Administrator) PowerShell.`**
-관리자 권한으로 연 PowerShell이 아니다.
+The PowerShell window was not opened as administrator.
 
 **`This is for Windows on ARM64 only`**
-x86/x64 Windows다. ST의 공식 드라이버(STSW-LINK009)를 쓰면 된다.
+This is x86/x64 Windows. Use ST's official driver
+([STSW-LINK009](https://www.st.com/en/development-tools/stsw-link009.html)) instead.
 
 **`... is bound to 'xxx', not touching it.`**
-인터페이스가 이미 다른 드라이버(libusb-win32, libusbK 등)에 묶여 있다. 장치 관리자에서
-해당 장치를 "디바이스 제거"(드라이버 삭제 체크)한 뒤 다시 꽂고 2번을 실행한다.
+The interface is already bound to another driver (libusb-win32, libusbK, and so on). In
+Device Manager choose "Uninstall device" for it (tick the option to delete the driver),
+replug the probe, and run step 2.
 
-**`Verify.ps1`은 PASS인데 STM32CubeProgrammer에서 안 보인다**
-ST-LINK 목록의 새로 고침 버튼을 누른다. 그래도 안 되면 프로그램을 다시 시작한다.
+**`Verify.ps1` passes but STM32CubeProgrammer does not show the probe**
+Press the refresh button next to the ST-LINK list. If that does not help, restart the
+program.
 
-**STM32CubeIDE에서 "No ST-LINK detected!"**
-CubeIDE가 디버그 직전에 하는 펌웨어 검증이 다른 경로로 장치를 찾기 때문이며, 드라이버
-바인딩과는 별개의 문제다. 이 저장소로는 해결되지 않는다.
-[karlyamashita의 저장소](https://github.com/karlyamashita/ST-LINK-V2-on-Windows-11-ARM64-using-WinUSB)에
-CubeIDE용 패치가 있다.
+**STM32CubeIDE says "No ST-LINK detected!"**
+CubeIDE runs a firmware check before debugging that looks for the probe through a
+different path. It is unrelated to the driver binding and this repository does not fix it.
+[karlyamashita's repository](https://github.com/karlyamashita/ST-LINK-V2-on-Windows-11-ARM64-using-WinUSB)
+has a patch for CubeIDE.
 
-**Virtual COM Port가 "USB Serial Device"로 보인다**
-정상이다. Windows 기본 `usbser` 드라이버가 맡고 있고 그대로 쓰면 된다. 이 인터페이스를
-WinUSB로 바꾸면 COM 포트가 사라진다.
+**The Virtual COM Port shows as "USB Serial Device"**
+That is expected. The inbox `usbser` driver handles it and it works as is. Switching this
+interface to WinUSB would make the COM port disappear.
