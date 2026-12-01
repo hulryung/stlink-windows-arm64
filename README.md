@@ -160,6 +160,10 @@ and only work in test-signing mode.
   remain. The karlyamashita repository linked above has a CubeIDE patch.
 - Not provided or supported by STMicroelectronics.
 
+## License
+
+[MIT](LICENSE)
+
 ## References
 
 - [karlyamashita/ST-LINK-V2-on-Windows-11-ARM64-using-WinUSB](https://github.com/karlyamashita/ST-LINK-V2-on-Windows-11-ARM64-using-WinUSB): the original write-up of the WinUSB + device interface GUID workaround, and a CubeIDE patch.

@@ -154,6 +154,10 @@ TrustedPublisher에 넣어도 통과하지 않는다. 그 INF와 설치 스크�
   해결되지 않을 수 있다. 위 karlyamashita 저장소에 CubeIDE용 패치가 있다.
 - STMicroelectronics가 제공하거나 지원하는 것이 아니다.
 
+## 라이선스
+
+[MIT](LICENSE)
+
 ## 참고 자료
 
 - [karlyamashita/ST-LINK-V2-on-Windows-11-ARM64-using-WinUSB](https://github.com/karlyamashita/ST-LINK-V2-on-Windows-11-ARM64-using-WinUSB): WinUSB + 디바이스 인터페이스 GUID 우회 방법을 처음 정리한 저장소. CubeIDE 패치 포함.
