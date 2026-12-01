@@ -1,0 +1,102 @@
+;
+; ST-LINK debug / USB loader / bridge interfaces for Windows on ARM64.
+;
+; Unofficial. Binds the interfaces to the inbox WinUSB driver and registers
+; the device interface GUIDs that the STMicroelectronics tools search for.
+; Hardware IDs and GUIDs mirror STSW-LINK009 (stlink_dbg_winusb.inf and
+; stlink_bridge_winusb.inf, DriverVer 04/01/2021,2.02), which ships x86 and
+; amd64 sections only.
+;
+; No binaries are installed: winusb.sys is the Microsoft inbox ARM64 driver.
+;
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = USBDevice
+ClassGUID   = {88BAE032-5A81-49f0-BC3D-A4FF138216D6}
+Provider    = %ProviderName%
+CatalogFile = stlink_winusb_arm64.cat
+DriverVer   = 11/30/2026,1.0.0.0
+PnpLockdown = 1
+
+; ========== Manufacturer/Models sections ===========
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTarm64
+
+[Standard.NTarm64]
+; Debug interface
+%DeviceName%          = STLink_Dbg,    USB\VID_0483&PID_3748
+%DeviceName%          = STLink_Dbg,    USB\VID_0483&PID_374A&MI_00
+%DeviceName%          = STLink_Dbg,    USB\VID_0483&PID_374B&MI_00
+%DeviceName%          = STLink_Dbg,    USB\VID_0483&PID_374E&MI_00
+%DeviceName%          = STLink_Dbg,    USB\VID_0483&PID_374F&MI_00
+%DeviceName%          = STLink_Dbg,    USB\VID_0483&PID_3752&MI_00
+%DeviceName%          = STLink_Dbg,    USB\VID_0483&PID_3753&MI_00
+%DeviceName%          = STLink_Dbg,    USB\VID_0483&PID_3754&MI_00
+%DeviceName%          = STLink_Dbg,    USB\VID_0483&PID_3757&MI_00
+%DeviceNameRW%        = STLink_DbgRW,  USB\VID_0483&PID_374A&MI_01
+; Firmware-update (USB loader) mode
+%DeviceNameUsbLoader% = STLink_Dbg,    USB\VID_0483&PID_374D
+%DeviceNameUsbLoader% = STLink_Dbg,    USB\VID_0483&PID_3755
+; Bridge interface (STLINK-V3)
+%DeviceNameBridge%    = STLink_Bridge, USB\VID_0483&PID_374F&MI_04
+%DeviceNameBridge%    = STLink_Bridge, USB\VID_0483&PID_3753&MI_03
+%DeviceNameBridge%    = STLink_Bridge, USB\VID_0483&PID_3757&MI_03
+
+; =================== Installation ===================
+
+[STLink_Dbg]
+Include = winusb.inf
+Needs   = WINUSB.NT
+
+[STLink_Dbg.Services]
+Include = winusb.inf
+Needs   = WINUSB.NT.Services
+
+[STLink_Dbg.HW]
+AddReg = Dbg_AddReg
+
+[Dbg_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,%STLink_GUID%
+
+[STLink_DbgRW]
+Include = winusb.inf
+Needs   = WINUSB.NT
+
+[STLink_DbgRW.Services]
+Include = winusb.inf
+Needs   = WINUSB.NT.Services
+
+[STLink_DbgRW.HW]
+AddReg = DbgRW_AddReg
+
+[DbgRW_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,%STLink_GUID_RW%
+
+[STLink_Bridge]
+Include = winusb.inf
+Needs   = WINUSB.NT
+
+[STLink_Bridge.Services]
+Include = winusb.inf
+Needs   = WINUSB.NT.Services
+
+[STLink_Bridge.HW]
+AddReg = Bridge_AddReg
+
+[Bridge_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,%STBridge_GUID%
+
+; =================== Strings ===================
+
+[Strings]
+ProviderName        = "ST-LINK ARM64 INF (unofficial)"
+ManufacturerName    = "STMicroelectronics"
+DeviceName          = "STMicroelectronics STLink dongle"
+DeviceNameRW        = "STMicroelectronics STLink dongle RW"
+DeviceNameUsbLoader = "STMicroelectronics STLink USB Loader"
+DeviceNameBridge    = "STMicroelectronics STLink Bridge"
+STLink_GUID         = "{DBCE1CD9-A320-4b51-A365-A0C3F3C5FB29}"
+STLink_GUID_RW      = "{8326506F-7260-4854-9C03-26E416F04494}"
+STBridge_GUID       = "{29184208-E12E-417f-89B0-D90B17BD96C6}"

@@ -1,0 +1,51 @@
+;
+; ST-LINK Virtual COM port interfaces for Windows on ARM64. OPTIONAL.
+;
+; Windows already binds these interfaces to the inbox usbser.sys through the
+; CDC class match, so this INF only changes the name shown in Device Manager
+; ("USB Serial Device" -> "STMicroelectronics STLink Virtual COM Port").
+; Hardware IDs mirror STSW-LINK009 stlink_VCP.inf (DriverVer 04/01/2021,2.02).
+;
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Ports
+ClassGUID   = {4D36E978-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderName%
+CatalogFile = stlink_vcp_arm64.cat
+DriverVer   = 11/30/2026,1.0.0.0
+PnpLockdown = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTarm64
+
+[Standard.NTarm64]
+%DeviceNameVCP%     = STLink_VCP, USB\VID_0483&PID_374A&MI_02
+%DeviceNameVCP%     = STLink_VCP, USB\VID_0483&PID_374B&MI_02
+%DeviceNameVCP%     = STLink_VCP, USB\VID_0483&PID_374E&MI_02
+%DeviceNameVCP%     = STLink_VCP, USB\VID_0483&PID_374F&MI_02
+%DeviceNameVCP%     = STLink_VCP, USB\VID_0483&PID_3752&MI_01
+%DeviceNameVCP%     = STLink_VCP, USB\VID_0483&PID_3753&MI_01
+%DeviceNameVCP2%    = STLink_VCP, USB\VID_0483&PID_3753&MI_04
+%DeviceNameVCP%     = STLink_VCP, USB\VID_0483&PID_3754&MI_01
+%DeviceNameVCP%     = STLink_VCP, USB\VID_0483&PID_3757&MI_01
+%DeviceNameVCP_PWR% = STLink_VCP, USB\VID_0483&PID_3757&MI_04
+
+[STLink_VCP.NT]
+Include = usbser.inf
+Needs   = UsbSerial_Install.NT
+
+[STLink_VCP.NT.Hw]
+Include = usbser.inf
+Needs   = UsbSerial_Install.NT.Hw
+
+[STLink_VCP.NT.Services]
+Include = usbser.inf
+Needs   = UsbSerial_Install.NT.Services
+
+[Strings]
+ProviderName      = "ST-LINK ARM64 INF (unofficial)"
+ManufacturerName  = "STMicroelectronics"
+DeviceNameVCP     = "STMicroelectronics STLink Virtual COM Port"
+DeviceNameVCP2    = "STMicroelectronics STLink Virtual COM Port 2"
+DeviceNameVCP_PWR = "STMicroelectronics STLink Virtual COM Port PWR"
