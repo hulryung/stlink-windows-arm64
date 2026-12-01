@@ -67,6 +67,12 @@ powershell -ExecutionPolicy Bypass -File .\Unbind-StLink.ps1
 ## 검증한 환경
 
 Parallels의 Windows 11 ARM64 (빌드 26300, Secure Boot 켜짐)에서 `0483:3752`
-(ST-LINK/V2-1 호환 펌웨어) 프로브로 바인딩, 버전 질의, 재연결 유지, 자동 바인딩을
-확인했다. ST 정품 프로브, V3, 펌웨어 업데이트 모드, 브리지 인터페이스와
-STM32CubeProgrammer 실제 접속은 확인하지 않았다.
+(ST-LINK/V2-1 호환 펌웨어) 프로브로 확인했다.
+
+- 바인딩, 재연결 후 유지, 새 장치 노드 자동 바인딩
+- `Verify.ps1`의 WinUSB 버전 질의 응답
+- STM32CubeProgrammer v2.24.0이 프로브를 찾고 시리얼 번호, 펌웨어 버전(V2J48M35),
+  타깃 전압을 읽음 (`STM32_Programmer_CLI -l stlink`, `-c port=SWD`)
+
+타깃 MCU 접속과 플래싱, ST 정품 프로브, V3, 펌웨어 업데이트 모드, 브리지 인터페이스는
+확인하지 않았다.
