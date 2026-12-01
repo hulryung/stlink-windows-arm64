@@ -22,10 +22,13 @@ STM32CubeProgrammer sees the probe and the target.
    git clone https://github.com/hulryung/stlink-windows-arm64.git C:\stlink-windows-arm64
    ```
 
-   Or download the [ZIP](https://github.com/hulryung/stlink-windows-arm64/archive/refs/heads/main.zip) and extract it.
+   Or download the ZIP from the [latest release](https://github.com/hulryung/stlink-windows-arm64/releases/latest) and extract it.
 
 2. Plug in the ST-LINK. In a VM, attach the USB device to Windows.
-3. Run this from an **elevated (Administrator)** PowerShell:
+3. Double-click **`Bind-StLink.cmd`** and accept the Administrator prompt. It binds the
+   probe and then verifies it.
+
+   Or run the two steps yourself from an **elevated (Administrator)** PowerShell:
 
    ```powershell
    cd C:\stlink-windows-arm64
@@ -139,6 +142,7 @@ and only work in test-signing mode.
 
 | File | Purpose |
 |---|---|
+| `Bind-StLink.cmd` | Double-click launcher: elevates, then runs `Bind-StLink.ps1` and `Verify.ps1` |
 | `Bind-StLink.ps1` | Writes the GUID and installs the inbox WinUSB driver on debug, loader, and bridge interfaces |
 | `Verify.ps1` | Checks driver, GUID, and interface registration, then sends `GET_VERSION` over WinUSB and prints the answer |
 | `Register-AutoBind.ps1` | Scheduled task that runs `Bind-StLink.ps1` as SYSTEM when a new device is configured (Kernel-PnP event 400) |

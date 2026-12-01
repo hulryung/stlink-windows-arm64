@@ -18,7 +18,7 @@ for example `C:\stlink-windows-arm64`:
 git clone https://github.com/hulryung/stlink-windows-arm64.git C:\stlink-windows-arm64
 ```
 
-Or download the [ZIP](https://github.com/hulryung/stlink-windows-arm64/archive/refs/heads/main.zip)
+Or download the ZIP from the [latest release](https://github.com/hulryung/stlink-windows-arm64/releases/latest)
 and extract it.
 
 In a virtual machine, attach the ST-LINK to Windows. In Parallels, pick the device under
@@ -31,7 +31,10 @@ warning icon.
 
 ## 2. Bind
 
-Open **Start > search "PowerShell" > Run as administrator**, then:
+The quick way is to double-click **`Bind-StLink.cmd`** and accept the Administrator
+prompt. It runs this step and the next one, and you can skip to step 4.
+
+To run it yourself, open **Start > search "PowerShell" > Run as administrator**, then:
 
 ```powershell
 cd C:\stlink-windows-arm64

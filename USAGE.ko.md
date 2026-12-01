@@ -17,7 +17,7 @@ ST-LINK를 인식시키는 절차다.
 git clone https://github.com/hulryung/stlink-windows-arm64.git C:\stlink-windows-arm64
 ```
 
-또는 [ZIP](https://github.com/hulryung/stlink-windows-arm64/archive/refs/heads/main.zip)을 받아 푼다.
+또는 [최신 릴리스](https://github.com/hulryung/stlink-windows-arm64/releases/latest)의 ZIP을 받아 푼다.
 
 가상 머신이라면 ST-LINK를 Windows 쪽에 연결한다.
 Parallels에서는 메뉴 **Devices > USB & Bluetooth**에서 장치를 선택한다.
@@ -29,7 +29,10 @@ Parallels에서는 메뉴 **Devices > USB & Bluetooth**에서 장치를 선택�
 
 ## 2. 바인딩
 
-**시작 > "PowerShell" 검색 > 관리자 권한으로 실행** 후:
+가장 간단한 방법은 **`Bind-StLink.cmd`**를 더블클릭하고 관리자 권한 요청을 수락하는 것이다.
+이 단계와 다음 단계를 차례로 실행하므로 바로 4번으로 가면 된다.
+
+직접 실행하려면 **시작 > "PowerShell" 검색 > 관리자 권한으로 실행** 후:
 
 ```powershell
 cd C:\stlink-windows-arm64

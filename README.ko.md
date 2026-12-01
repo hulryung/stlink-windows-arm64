@@ -22,10 +22,12 @@ ST-LINK가 "드라이버 없음" 상태로 남는다. 이 저장소의 PowerShel
    git clone https://github.com/hulryung/stlink-windows-arm64.git C:\stlink-windows-arm64
    ```
 
-   또는 [ZIP](https://github.com/hulryung/stlink-windows-arm64/archive/refs/heads/main.zip)을 받아 푼다.
+   또는 [최신 릴리스](https://github.com/hulryung/stlink-windows-arm64/releases/latest)의 ZIP을 받아 푼다.
 
 2. ST-LINK를 꽂는다. VM이라면 Windows 쪽에 USB를 연결한다.
-3. **관리자 권한** PowerShell에서 실행한다.
+3. **`Bind-StLink.cmd`**를 더블클릭하고 관리자 권한 요청을 수락한다. 바인딩과 확인을 차례로 실행한다.
+
+   직접 실행하려면 **관리자 권한** PowerShell에서:
 
 ```powershell
 cd C:\stlink-windows-arm64
@@ -135,6 +137,7 @@ TrustedPublisher에 넣어도 통과하지 않는다. 그 INF와 설치 스크�
 
 | 파일 | 내용 |
 |---|---|
+| `Bind-StLink.cmd` | 더블클릭 실행 파일. 관리자 권한을 얻은 뒤 `Bind-StLink.ps1`과 `Verify.ps1`을 실행 |
 | `Bind-StLink.ps1` | 디버그/로더/브리지 인터페이스에 GUID를 쓰고 기본 WinUSB 드라이버를 설치 |
 | `Verify.ps1` | 드라이버, GUID, 인터페이스 등록을 확인하고 WinUSB로 `GET_VERSION`을 보내 응답을 출력 |
 | `Register-AutoBind.ps1` | 새 장치가 구성될 때(Kernel-PnP 이벤트 400) `Bind-StLink.ps1`을 SYSTEM으로 실행하는 예약 작업 |
